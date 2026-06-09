@@ -1,0 +1,61 @@
+### Quarkus API Gateway - Test
+### Quarkus: http://localhost:8080
+
+### ========================
+### Health Check
+### ========================
+
+### health
+GET http://localhost:8080/q/health
+
+###
+GET http://localhost:8080/q/health/live
+
+###
+GET http://localhost:8080/q/health/ready
+
+
+### ========================
+### Command (MQ) → Redis Streams → Spring consume
+### ========================
+
+### 배지 단일 발급
+POST http://localhost:8080/api/v1/badges/issue
+Content-Type: application/json
+
+{
+  "issuerId": "issuer-001",
+  "recipientId": "recipient-001",
+  "badgeClassId": "badge-class-001",
+  "payload": {}
+}
+
+###
+
+### 배지 다량 발급
+POST http://localhost:8080/api/v1/badges/bulk-issue
+Content-Type: application/json
+
+{
+  "issuerId": "issuer-001",
+  "badgeClassId": "badge-class-001",
+  "recipients": "recipient-001,recipient-002,recipient-003,recipient-004,recipient-005,recipient-006,recipient-007,recipient-008,recipient-009,recipient-010"
+}
+
+
+### ========================
+### Query (HTTP Proxy) → Spring 직접 호출
+### ========================
+
+### 발급 상태 조회 (ticketId 위에서 받은 값으로 교체)
+GET http://localhost:8080/api/v1/badges/status/TICKET_ID_HERE
+
+###
+
+### 배지 조회
+GET http://localhost:8080/api/v1/badges/TICKET_ID_HERE
+
+###
+
+### 배지 검증 (Spring → Go)
+GET http://localhost:8080/api/v1/badges/TICKET_ID_HERE/verify

@@ -1,0 +1,12 @@
+quarkus:
+  application:
+    name: openbadge-gateway
+  rest:
+    path: /api/v1
+  redis:
+    hosts: redis://localhost:6379
+
+stream:
+  issuance:
+    key: "stream:badge:issuance"
+

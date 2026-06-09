@@ -1,0 +1,14 @@
+# ===== BUILD =====
+FROM golang:1.26-alpine AS build
+WORKDIR /app
+COPY core-anchor/ .
+RUN go mod download
+RUN go build -o core-anchor ./main.go
+
+# ===== RUN =====
+FROM alpine:3.22
+WORKDIR /app
+COPY --from=build /app/core-anchor .
+
+EXPOSE 8082
+ENTRYPOINT ["./core-anchor"]
